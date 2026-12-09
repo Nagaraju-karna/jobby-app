@@ -1,0 +1,26 @@
+.profile-logo {
+  background-image: url('https://assets.ccbp.in/frontend/react-js/profile-bg.png');
+  height: 200px;
+  width: 230px;
+  background-size: cover;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.user-img-pro {
+  height: 45px;
+}
+
+.user-name-heading {
+  color: #0967d2;
+  font-family: roboto;
+  font-size: 15px;
+}
+
+.user-self-description {
+  color: #0f172a;
+  font-family: roboto;
+  font-size: 15px;
+}

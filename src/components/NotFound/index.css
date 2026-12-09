@@ -1,0 +1,26 @@
+.not-found-container {
+  background-color: #000000;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.not-found-logo {
+  height: 300px;
+}
+
+.heading-not-found {
+  font-family: roboto;
+  color: #ffffff;
+  font-size: 40px;
+}
+
+.para-not-found {
+  font-family: roboto;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: bold;
+  margin-top: 0px;
+}

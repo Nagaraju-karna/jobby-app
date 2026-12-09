@@ -1,0 +1,115 @@
+.user-serach-jobs-container {
+  background-color: #2c364c;
+  padding: 10px;
+  margin: 10px;
+  border-radius: 10px;
+}
+
+.container-jobs-user-serach {
+  display: flex;
+  flex-direction: row;
+}
+
+.start-logo {
+  color: #fbbf24;
+  height: 20px;
+  margin-top: 0px;
+}
+
+.company-logo {
+  height: 50px;
+  margin-right: 5px;
+}
+
+.title-company {
+  font-size: 15px;
+  color: #ffffff;
+  font-family: roboto;
+}
+
+.rating-para {
+  color: #ffffff;
+  font-family: roboto;
+  margin-left: 3px;
+}
+
+.rating-container {
+  display: flex;
+  align-items: center;
+  background-color: #2c364c;
+  justify-content: space-around;
+  width: 25px;
+  margin-top: 0px;
+}
+
+.title-rating-container {
+  display: flex;
+  flex-direction: column;
+  margin-left: 10px;
+}
+
+.location-container {
+  display: flex;
+  align-items: center;
+}
+
+.office-container {
+  display: flex;
+  align-items: center;
+  margin: 5px;
+}
+
+.location-office-type-container {
+  display: flex;
+  align-items: center;
+  margin: 5px;
+}
+
+.location-income-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.react-icon-para {
+  color: #ffffff;
+  height: 25px;
+  margin: 5px;
+}
+
+.paragraph {
+  font-family: roboto;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.package-para {
+  font-size: 15px;
+  color: #ffffff;
+  font-weight: bold;
+}
+
+.job-description {
+  font-size: 10px;
+  font-weight: bold;
+  font-family: roboto;
+  color: #ffffff;
+}
+
+.para-description {
+  font-family: roboto;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+@media (min-width: 768px) {
+  .para-description {
+    font-size: 16px;
+  }
+
+  .job-description {
+    font-size: 20px;
+  }
+}

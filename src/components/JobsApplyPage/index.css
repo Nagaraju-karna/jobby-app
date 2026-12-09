@@ -1,0 +1,91 @@
+.company-details-container-rela {
+  display: flex;
+  border-radius: 5px;
+}
+
+.logo-img-of-company {
+  height: 60px;
+  margin: 10px;
+}
+
+.type-of-employe-head {
+  font-size: 14px;
+  font-family: roboto;
+  color: #ffffff;
+}
+
+.rating-logo-of-star {
+  height: 20px;
+  color: #fbbf24;
+}
+
+.rating-para-of-star {
+  color: #ffffff;
+  font-family: roboto;
+  font-size: 17px;
+}
+
+.container-of-logoStar-rating {
+  display: flex;
+  align-items: center;
+  width: 30px;
+  justify-content: space-between;
+}
+
+.location-of-job-para {
+  height: 30px;
+  color: #ffffff;
+  margin-left: 3px;
+}
+
+.details-of-para {
+  color: #ffffff;
+  font-family: roboto;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.container-of-react-icons-loc-case {
+  display: flex;
+  margin-left: 20px;
+  align-items: center;
+}
+
+.salary-details {
+  color: #ffffff;
+  font-family: roboto;
+  font-weight: bold;
+}
+
+.container-of-case-location-salary {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.container-lo-case {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.head-of-jobDescription {
+  color: #ffffff;
+  font-size: 20px;
+  font-family: roboto;
+}
+
+.para-of-jobDescription {
+  color: #ffffff;
+  font-size: 13px;
+  font-family: roboto;
+  font-weight: bold;
+}
+
+.visit-site-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #6366f1;
+}

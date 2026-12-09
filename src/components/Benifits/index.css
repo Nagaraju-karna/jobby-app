@@ -1,0 +1,33 @@
+.head-benifits {
+  font-size: 18px;
+  color: #ffffff;
+  font-family: roboto;
+  margin-bottom: 15px;
+}
+
+.para-benifits {
+  font-size: 12px;
+  color: #ffffff;
+  font-weight: bold;
+  font-family: roboto;
+  margin-top: 10px;
+}
+
+.img-log-benifits {
+  height: 150px;
+  border-radius: 5px;
+}
+
+@media (min-width: 768px) {
+  .img-log-benifits {
+    height: 300px;
+    border-radius: 10px;
+  }
+}
+
+.bg-container-benifits {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}

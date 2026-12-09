@@ -1,0 +1,39 @@
+.bg-color-container {
+  background-color: #202020;
+  padding: 10px;
+}
+
+.bg-container-1 {
+  background-color: #000000;
+  padding: 10px;
+}
+
+.unorderList {
+  display: flex;
+  width: 600px;
+  flex-wrap: wrap;
+  list-style-type: none;
+}
+
+.head-of-skills {
+  color: #ffffff;
+  font-size: 20px;
+  font-family: roboto;
+  margin-top: 20px;
+  margin-left: 50px;
+}
+
+.similar-head {
+  color: #ffffff;
+  font-size: 20px;
+  font-family: roboto;
+  margin-top: 20px;
+}
+
+.similar-unorderlist {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: row;
+  margin: 5px;
+}

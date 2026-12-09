@@ -1,0 +1,11 @@
+.label-text-head {
+  color: #ffffff;
+  font-size: 13px;
+  margin-left: 15px;
+  font-family: roboto;
+}
+
+.user_selected_check_box {
+  display: flex;
+  align-items: center;
+}

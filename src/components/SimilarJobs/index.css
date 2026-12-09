@@ -1,0 +1,80 @@
+.bg-similar-container {
+  background-color: #202020;
+
+  width: 300px;
+  padding: 10px;
+  margin: 5px;
+  border-radius: 7px;
+}
+
+.img-similar-logo {
+  height: 40px;
+  margin-right: 20px;
+}
+
+.container-similar-logo-rating {
+  display: flex;
+  align-items: center;
+}
+
+.title-head-similar {
+  color: #ffffff;
+  font-size: 13px;
+  font-family: roboto;
+  margin-bottom: 0px;
+}
+
+.similar-logo-of-star {
+  height: 10px;
+  color: #fbbf24;
+  margin-right: 5px;
+}
+
+.rating-para-similar {
+  color: #ffffff;
+  font-family: roboto;
+  font-weight: bold;
+}
+
+.similar-star-rating {
+  display: flex;
+  align-items: center;
+}
+
+.similar-description {
+  color: #ffffff;
+  font-size: 12px;
+  font-family: roboto;
+}
+
+.similar-description-para {
+  color: #ffffff;
+  font-size: 10px;
+  font-family: roboto;
+  font-weight: bold;
+}
+
+.similar-location-of-job-para {
+  height: 20px;
+  color: #ffffff;
+  margin-left: 3px;
+}
+
+.similar-details-of-para {
+  color: #ffffff;
+  font-family: roboto;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.similar-container-of-react-icons-loc-case {
+  display: flex;
+  margin-left: 20px;
+  align-items: center;
+}
+
+.similar-container-lo-case {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}

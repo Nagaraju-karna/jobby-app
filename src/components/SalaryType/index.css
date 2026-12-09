@@ -1,0 +1,12 @@
+.checkbox-container {
+  display: flex;
+  align-items: center;
+}
+
+.salary-label-para {
+  color: #ffffff;
+  font-family: roboto;
+  font-size: 13px;
+
+  margin-left: 7px;
+}

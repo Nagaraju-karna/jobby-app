@@ -1,0 +1,52 @@
+.search-container {
+  height: 31px;
+  width: 300px;
+  background-color: #2c364c;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 5px;
+  margin-left: 100px;
+  border-color: #ffffff;
+  border-style: solid;
+  border-width: 1px;
+}
+
+.search-bar {
+  height: 28px;
+  border-top-left-radius: 5px;
+  border-bottom-left-radius: 5px;
+  outline: none;
+  color: #ffffff;
+  width: 270px;
+  background-color: #000000;
+  border-width: 0px;
+  padding: 10px;
+}
+
+.btn-search-button {
+  background-color: transparent;
+  border-width: 0px;
+  height: 15px;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.no-jobs {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.head-title {
+  font-size: 20px;
+  font-family: roboto;
+  color: #ffffff;
+}
+
+.para-title {
+  color: #ffffff;
+  font-size: 10px;
+  font-family: roboto;
+}

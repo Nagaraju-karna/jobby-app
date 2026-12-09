@@ -1,0 +1,19 @@
+.logo-and-img-of-skills {
+  height: 40px;
+}
+
+.para-of-skills {
+  color: #ffffff;
+  font-family: roboto;
+  font-size: 12px;
+  font-weight: bold;
+  margin-left: 10px;
+}
+
+.container-of-logo-ofSkill-and-para {
+  display: flex;
+  margin-right: 20px;
+  flex-direction: row;
+  align-items: center;
+  margin-top: 10px;
+}
