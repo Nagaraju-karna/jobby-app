@@ -4,9 +4,9 @@ import {BsSearch} from 'react-icons/bs'
 
 import Cookies from 'js-cookie'
 
-import UsersJobsSearch from '../JobsUserSearch'
-
 import Loader from 'react-loader-spinner'
+
+import UsersJobsSearch from '../JobsUserSearch'
 
 import './index.css'
 
@@ -14,115 +14,185 @@ class JobSearchList extends Component {
   state = {
     newJobsList: [],
     userSearch: '',
-    btnSearchByClick: [],
-    toShow: false,
     isLoader: true,
+    isFailure: false,
   }
 
   componentDidMount() {
     this.jobsDetailsForApply()
   }
 
+  componentDidUpdate(prevProps) {
+    const {selectedEmploymentTypes, selectedSalaryRange, selectedLocations} =
+      this.props
+
+    if (
+      prevProps.selectedEmploymentTypes.join(',') !==
+        selectedEmploymentTypes.join(',') ||
+      prevProps.selectedSalaryRange !== selectedSalaryRange ||
+      prevProps.selectedLocations.join(',') !== selectedLocations.join(',')
+    ) {
+      this.jobsDetailsForApply()
+    }
+  }
+
   jobsDetailsForApply = async () => {
+    this.setState({
+      isLoader: true,
+      isFailure: false,
+    })
+
     const token = Cookies.get('jwt_token')
-    const url = 'https://apis.ccbp.in/jobs'
+
+    const {selectedEmploymentTypes, selectedSalaryRange} = this.props
+
+    const {userSearch} = this.state
+
+    const employmentType = selectedEmploymentTypes.join(',')
+
+    const minimumPackage = selectedSalaryRange
+
+    const search = userSearch.trim()
+
+    const apiUrl = `https://apis.ccbp.in/jobs?employment_type=${employmentType}&minimum_package=${minimumPackage}&search=${encodeURIComponent(
+      search,
+    )}`
+
     const options = {
       method: 'GET',
-      headers: {Authorization: `Bearer ${token}`},
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
     }
 
-    const response = await fetch(url, options)
-    const data = await response.json()
+    try {
+      const response = await fetch(apiUrl, options)
 
-    const updatingList = data.jobs.map(each => ({
-      companyLogoUrl: each.company_logo_url,
-      employmentType: each.employment_type,
-      id: each.id,
-      jobDescription: each.job_description,
-      location: each.location,
-      packagePerAnnum: each.package_per_annum,
-      rating: each.rating,
-      title: each.title,
-    }))
+      if (response.ok) {
+        const data = await response.json()
 
-    this.setState({newJobsList: updatingList, isLoader: false})
+        const updatingList = data.jobs.map(each => ({
+          companyLogoUrl: each.company_logo_url,
+          employmentType: each.employment_type,
+          id: each.id,
+          jobDescription: each.job_description,
+          location: each.location,
+          packagePerAnnum: each.package_per_annum,
+          rating: each.rating,
+          title: each.title,
+        }))
+
+        this.setState({
+          newJobsList: updatingList,
+          isLoader: false,
+          isFailure: false,
+        })
+      } else {
+        this.setState({
+          newJobsList: [],
+          isLoader: false,
+          isFailure: true,
+        })
+      }
+    } catch (error) {
+      this.setState({
+        newJobsList: [],
+        isLoader: false,
+        isFailure: true,
+      })
+    }
   }
 
   userJobsList = event => {
-    this.setState({userSearch: event.target.value})
+    this.setState({
+      userSearch: event.target.value,
+    })
   }
 
   SearchUsingBtn = () => {
-    const {newJobsList, userSearch} = this.state
-
-    const userSearchList = newJobsList.filter(each =>
-      each.title.toLowerCase().includes(userSearch.toLowerCase()),
-    )
-
-    this.setState({btnSearchByClick: userSearchList, toShow: true})
+    this.jobsDetailsForApply()
   }
 
   render() {
-    const {newJobsList, toShow, userSearch, btnSearchByClick, isLoader} =
-      this.state
+    const {newJobsList, userSearch, isLoader, isFailure} = this.state
 
-    const userRndom = btnSearchByClick.length === 0
+    const {selectedLocations} = this.props
+
+    const filteredJobsList = newJobsList.filter(each => {
+      return (
+        selectedLocations.length === 0 ||
+        selectedLocations.includes(each.location)
+      )
+    })
 
     return (
       <div>
+        <div className="search-container">
+          <input
+            id="search"
+            type="search"
+            role="searchbox"
+            value={userSearch}
+            placeholder="Search"
+            className="search-bar"
+            onChange={this.userJobsList}
+          />
+
+          <button
+            className="btn-search-button"
+            type="button"
+            data-testid="searchButton"
+            onClick={this.SearchUsingBtn}
+          >
+            <BsSearch className="search-icon" />
+          </button>
+        </div>
+
         {isLoader ? (
           <div className="loader-container" data-testid="loader">
             <Loader type="ThreeDots" color="#ffffff" height="50" width="50" />
           </div>
+        ) : isFailure ? (
+          <div className="failure-img-logo">
+            <img
+              className="failure-logo"
+              src="https://assets.ccbp.in/frontend/react-js/failure-img.png"
+              alt="failure view"
+            />
+
+            <h1 className="failure-head">Oops! Something Went Wrong</h1>
+
+            <p className="failure-para">
+              We cannot seem to find the page you are looking for
+            </p>
+
+            <button
+              type="button"
+              className="failure-retry-btn"
+              onClick={this.jobsDetailsForApply}
+            >
+              Retry
+            </button>
+          </div>
+        ) : filteredJobsList.length === 0 ? (
+          <div className="no-jobs">
+            <img
+              src="https://assets.ccbp.in/frontend/react-js/no-jobs-img.png"
+              alt="no jobs"
+            />
+
+            <h1 className="head-title">No Jobs Found</h1>
+
+            <p className="para-title">
+              We could not find any jobs. Try other filters
+            </p>
+          </div>
         ) : (
-          <>
-            <div className="search-container">
-              <input
-                id="search"
-                type="search"
-                value={userSearch}
-                placeholder="Search"
-                className="search-bar"
-                onChange={this.userJobsList}
-              />
-              <button
-                className="btn-search-button"
-                type="button"
-                data-testid="searchButton"
-                onClick={this.SearchUsingBtn}
-              >
-                <BsSearch className="search-icon" />
-              </button>
-            </div>
-            {toShow ? (
-              <>
-                {userRndom ? (
-                  <div className="no-jobs">
-                    <img
-                      src="https://assets.ccbp.in/frontend/react-js/no-jobs-img.png"
-                      alt="no jobs"
-                    />
-                    <h1 className="head-title">No Jobs Found</h1>
-                    <p className="para-title">
-                      We could not find any jobs. Try other filters
-                    </p>
-                  </div>
-                ) : (
-                  <>
-                    {btnSearchByClick.map(each => (
-                      <UsersJobsSearch jobsSearchList={each} key={each.id} />
-                    ))}
-                  </>
-                )}
-              </>
-            ) : (
-              <>
-                {newJobsList.map(each => (
-                  <UsersJobsSearch jobsSearchList={each} key={each.id} />
-                ))}
-              </>
-            )}{' '}
-          </>
+          <ul className="jobs-list-container">
+            {filteredJobsList.map(each => (
+              <UsersJobsSearch jobsSearchList={each} key={each.id} />
+            ))}
+          </ul>
         )}
       </div>
     )
