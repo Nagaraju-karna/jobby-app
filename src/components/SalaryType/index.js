@@ -1,12 +1,22 @@
 import './index.css'
 
 const SalaryType = props => {
-  const {salaryList} = props
-  const {label} = salaryList
+  const {salaryList, onChangeSalaryRange, selectedSalaryRange} = props
+
+  const {label, salaryRangeId} = salaryList
+
   return (
     <div className="checkbox-container">
-      <input id={label} className="checkbox" value={label} type="radio" />
-      <label htmlFor={label} className="salary-label-para">
+      <input
+        id={salaryRangeId}
+        className="checkbox"
+        value={salaryRangeId}
+        type="radio"
+        name="salary"
+        checked={selectedSalaryRange === salaryRangeId}
+        onChange={onChangeSalaryRange}
+      />
+      <label htmlFor={salaryRangeId} className="salary-label-para">
         {label}
       </label>
     </div>

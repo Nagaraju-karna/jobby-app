@@ -4,9 +4,11 @@ import Cookies from 'js-cookie'
 
 const AllProtectionLink = props => {
   const token = Cookies.get('jwt_token')
+
   if (token === undefined) {
     return <Redirect to="/login" />
   }
+
   return <Route {...props} />
 }
 

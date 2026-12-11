@@ -1,16 +1,23 @@
 import './index.css'
 
 const EmployeeType = props => {
-  const {list} = props
-  const {label} = list
+  const {list, onChangeEmploymentType, selectedEmploymentTypes} = props
+
+  const {label, employmentTypeId} = list
 
   return (
-    <div className="user_selected_check_box">
-      <input id={label} type="checkbox" />
-      <label htmlFor={label} className="label-text-head">
+    <li className="user_selected_check_box">
+      <input
+        id={employmentTypeId}
+        type="checkbox"
+        value={employmentTypeId}
+        checked={selectedEmploymentTypes.includes(employmentTypeId)}
+        onChange={onChangeEmploymentType}
+      />
+      <label htmlFor={employmentTypeId} className="label-text-head">
         {label}
       </label>
-    </div>
+    </li>
   )
 }
 

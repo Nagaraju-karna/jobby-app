@@ -3,13 +3,6 @@
   cursor: pointer;
 }
 
-.nav-container {
-  background-color: #272727;
-  display: flex;
-  justify-content: space-between;
-  padding: 20px;
-}
-
 .home-job-container {
   display: flex;
   flex-direction: row;
@@ -39,4 +32,12 @@
 
 .unordernav {
   list-style: none;
+}
+
+.nav-container {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: #272727;
+  width: 100%;
 }

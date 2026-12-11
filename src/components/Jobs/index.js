@@ -1,8 +1,8 @@
 import {Component} from 'react'
 
-import Cookies from 'js-cookie'
-
 import Loader from 'react-loader-spinner'
+
+import Cookies from 'js-cookie'
 
 import Header from '../Header'
 
@@ -14,132 +14,191 @@ import JobSearchList from '../JobsSearchList'
 
 import UserProfile from '../UserProfile'
 
+import LocationType from '../LocationType'
+
 import './index.css'
 
 class Jobs extends Component {
-  state = {newList: {}, isLoader: true, isFailureJwt: false}
+  state = {
+    newList: {},
+    isProfileLoader: true,
+    isProfileFailure: false,
+    selectedEmploymentTypes: [],
+    selectedSalaryRange: '',
+    selectedLocations: [],
+  }
 
   componentDidMount() {
     this.profileDetails()
   }
 
   profileDetails = async () => {
+    this.setState({
+      isProfileLoader: true,
+      isProfileFailure: false,
+    })
+
     const token = Cookies.get('jwt_token')
-    const option = {
+
+    const options = {
       method: 'GET',
       headers: {
         Authorization: `Bearer ${token}`,
       },
     }
 
-    const response = await fetch('https://apis.ccbp.in/profile', option)
-    if (response.ok === true) {
-      const data = await response.json()
+    try {
+      const response = await fetch('https://apis.ccbp.in/profile', options)
 
-      const updatingObject = {
-        name: data.profile_details.name,
-        profileImageUrl: data.profile_details.profile_image_url,
-        shortBio: data.profile_details.short_bio,
+      if (response.ok) {
+        const data = await response.json()
+
+        const updatingObject = {
+          name: data.profile_details.name,
+          profileImageUrl: data.profile_details.profile_image_url,
+          shortBio: data.profile_details.short_bio,
+        }
+
+        this.setState({
+          newList: updatingObject,
+          isProfileLoader: false,
+          isProfileFailure: false,
+        })
+      } else {
+        this.setState({
+          isProfileLoader: false,
+          isProfileFailure: true,
+        })
       }
-
-      this.setState({newList: updatingObject, isLoader: false})
-    } else {
-      this.setState({isFailureJwt: true, isLoader: false})
+    } catch (error) {
+      this.setState({
+        isProfileLoader: false,
+        isProfileFailure: true,
+      })
     }
+  }
+
+  onChangeEmploymentType = event => {
+    const {value, checked} = event.target
+
+    this.setState(prevState => ({
+      selectedEmploymentTypes: checked
+        ? [...prevState.selectedEmploymentTypes, value]
+        : prevState.selectedEmploymentTypes.filter(each => each !== value),
+    }))
+  }
+
+  onChangeSalaryRange = event => {
+    this.setState({
+      selectedSalaryRange: event.target.value,
+    })
+  }
+
+  onChangeLocation = event => {
+    const {value, checked} = event.target
+
+    this.setState(prevState => ({
+      selectedLocations: checked
+        ? [...prevState.selectedLocations, value]
+        : prevState.selectedLocations.filter(each => each !== value),
+    }))
   }
 
   render() {
     const {typeList, salaryList} = this.props
-    const {newList, isLoader, isFailureJwt} = this.state
+
+    const {
+      newList,
+      isProfileLoader,
+      isProfileFailure,
+      selectedEmploymentTypes,
+      selectedSalaryRange,
+      selectedLocations,
+    } = this.state
 
     return (
       <div>
-        {isLoader ? (
-          <div className="loader-container" data-testid="loader">
-            <Loader type="ThreeDots" color="#ffffff" height="50" width="50" />
-          </div>
-        ) : (
-          <div>
-            <Header />
-            <div className="bg-jobs-container">
-              <div>
-                {isFailureJwt ? (
-                  <div className="retry-container">
-                    <button
-                      type="button"
-                      className="failure-retry-btn"
-                      onClick={this.profileDetails}
-                    >
-                      Retry
-                    </button>
-                  </div>
-                ) : (
-                  <div>
-                    <UserProfile userpro={newList} />
-                  </div>
-                )}
+        <Header />
 
-                <div>
-                  <h1 className="employee-type-head">Type of Employment</h1>
-                  <ul>
-                    {typeList.map(each => (
-                      <EmployeeType list={each} key={each.employmentTypeId} />
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="salary-container">
-                  <h1 className="salary-para-title">Salary Range</h1>
-                  <ul>
-                    {salaryList.map(each => (
-                      <SalaryType salaryList={each} key={each.salaryRangeId} />
-                    ))}
-                  </ul>
-                </div>
+        <div className="bg-jobs-container">
+          <div className="jobs-sidebar">
+            {isProfileLoader ? (
+              <div className="loader-container" data-testid="loader">
+                <Loader
+                  type="ThreeDots"
+                  color="#ffffff"
+                  height="50"
+                  width="50"
+                />
               </div>
+            ) : isProfileFailure ? (
+              <div className="profile-failure-container">
+                <button
+                  type="button"
+                  onClick={this.profileDetails}
+                  className="failure-retry-btn"
+                >
+                  Retry
+                </button>
+              </div>
+            ) : (
+              <UserProfile userpro={newList} />
+            )}
 
-              {isLoader ? (
-                <div className="loader-container-1" data-testid="loader">
-                  <Loader
-                    type="ThreeDots"
-                    color="#ffffff"
-                    height="50"
-                    width="50"
+            <hr />
+
+            <div>
+              <h1 className="employee-type-head">Type of Employment</h1>
+
+              <ul>
+                {typeList.map(each => (
+                  <EmployeeType
+                    list={each}
+                    key={each.employmentTypeId}
+                    onChangeEmploymentType={this.onChangeEmploymentType}
+                    selectedEmploymentTypes={selectedEmploymentTypes}
                   />
-                </div>
-              ) : (
-                <div>
-                  {isFailureJwt ? (
-                    <div className="failure-img-logo">
-                      <img
-                        className="failure-logo"
-                        src="https://assets.ccbp.in/frontend/react-js/failure-img.png"
-                        alt="failure view"
-                      />
-                      <h1 className="failure-head">
-                        Oops! Something Went Wrong
-                      </h1>
-                      <p className="failure-para">
-                        We cannot seem to find the page you are looking for
-                      </p>
-                      <button
-                        type="button"
-                        className="failure-retry-btn"
-                        onClick={this.profileDetails}
-                      >
-                        Retry
-                      </button>
-                    </div>
-                  ) : (
-                    <div>
-                      <JobSearchList />
-                    </div>
-                  )}
-                </div>
-              )}
+                ))}
+              </ul>
+            </div>
+
+            <hr />
+
+            <div className="salary-container">
+              <h1 className="salary-para-title">Salary Range</h1>
+
+              <ul>
+                {salaryList.map(each => (
+                  <SalaryType
+                    salaryList={each}
+                    key={each.salaryRangeId}
+                    onChangeSalaryRange={this.onChangeSalaryRange}
+                    selectedSalaryRange={selectedSalaryRange}
+                  />
+                ))}
+              </ul>
+            </div>
+
+            <hr />
+
+            <div>
+              <h1 className="salary-para-title">Locations</h1>
+
+              <LocationType
+                onChangeLocation={this.onChangeLocation}
+                selectedLocations={selectedLocations}
+              />
             </div>
           </div>
-        )}
+
+          <div className="jobs-results-container">
+            <JobSearchList
+              selectedEmploymentTypes={selectedEmploymentTypes}
+              selectedSalaryRange={selectedSalaryRange}
+              selectedLocations={selectedLocations}
+            />
+          </div>
+        </div>
       </div>
     )
   }
