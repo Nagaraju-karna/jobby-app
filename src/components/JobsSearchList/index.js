@@ -118,12 +118,68 @@ class JobSearchList extends Component {
 
     const {selectedLocations} = this.props
 
-    const filteredJobsList = newJobsList.filter(each => {
-      return (
+    const filteredJobsList = newJobsList.filter(
+      each =>
         selectedLocations.length === 0 ||
-        selectedLocations.includes(each.location)
+        selectedLocations.includes(each.location),
+    )
+
+    let jobsContent
+
+    if (isLoader) {
+      jobsContent = (
+        <div className="loader-container" data-testid="loader">
+          <Loader type="ThreeDots" color="#ffffff" height="50" width="50" />
+        </div>
       )
-    })
+    } else if (isFailure) {
+      jobsContent = (
+        <div className="failure-img-logo">
+          <img
+            className="failure-logo"
+            src="https://assets.ccbp.in/frontend/react-js/failure-img.png"
+            alt="failure view"
+          />
+
+          <h1 className="failure-head">Oops! Something Went Wrong</h1>
+
+          <p className="failure-para">
+            We cannot seem to find the page you are looking for
+          </p>
+
+          <button
+            type="button"
+            className="failure-retry-btn"
+            onClick={this.jobsDetailsForApply}
+          >
+            Retry
+          </button>
+        </div>
+      )
+    } else if (filteredJobsList.length === 0) {
+      jobsContent = (
+        <div className="no-jobs">
+          <img
+            src="https://assets.ccbp.in/frontend/react-js/no-jobs-img.png"
+            alt="no jobs"
+          />
+
+          <h1 className="head-title">No Jobs Found</h1>
+
+          <p className="para-title">
+            We could not find any jobs. Try other filters
+          </p>
+        </div>
+      )
+    } else {
+      jobsContent = (
+        <ul className="jobs-list-container">
+          {filteredJobsList.map(each => (
+            <UsersJobsSearch jobsSearchList={each} key={each.id} />
+          ))}
+        </ul>
+      )
+    }
 
     return (
       <div>
@@ -148,52 +204,7 @@ class JobSearchList extends Component {
           </button>
         </div>
 
-        {isLoader ? (
-          <div className="loader-container" data-testid="loader">
-            <Loader type="ThreeDots" color="#ffffff" height="50" width="50" />
-          </div>
-        ) : isFailure ? (
-          <div className="failure-img-logo">
-            <img
-              className="failure-logo"
-              src="https://assets.ccbp.in/frontend/react-js/failure-img.png"
-              alt="failure view"
-            />
-
-            <h1 className="failure-head">Oops! Something Went Wrong</h1>
-
-            <p className="failure-para">
-              We cannot seem to find the page you are looking for
-            </p>
-
-            <button
-              type="button"
-              className="failure-retry-btn"
-              onClick={this.jobsDetailsForApply}
-            >
-              Retry
-            </button>
-          </div>
-        ) : filteredJobsList.length === 0 ? (
-          <div className="no-jobs">
-            <img
-              src="https://assets.ccbp.in/frontend/react-js/no-jobs-img.png"
-              alt="no jobs"
-            />
-
-            <h1 className="head-title">No Jobs Found</h1>
-
-            <p className="para-title">
-              We could not find any jobs. Try other filters
-            </p>
-          </div>
-        ) : (
-          <ul className="jobs-list-container">
-            {filteredJobsList.map(each => (
-              <UsersJobsSearch jobsSearchList={each} key={each.id} />
-            ))}
-          </ul>
-        )}
+        {jobsContent}
       </div>
     )
   }
